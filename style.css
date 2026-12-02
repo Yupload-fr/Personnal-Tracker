@@ -1,0 +1,212 @@
+*{
+    font-family :Consolas, 'Courier New', monospace;
+    color: white;
+    font-size:  20px;
+}
+body{
+    background-color: rgb(23, 23, 28);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    flex-grow: 1;
+    
+}
+:root{
+    --MainbgColor: rgb(34, 34, 50);
+    --TitleFont: Ozwarld, sans-serif;
+    /*clamp(minimum, idéal, maximum)*/
+    --Titles: clamp(18px, 7vw, 40px);
+}
+.Divcontainer{
+    border: solid;
+    border-width: 5px;
+    border-color: rgb(30, 30, 65);
+    border-radius: 30px;
+    padding: 20px;
+    justify-content: center;
+}
+/*=========== Loading screen =========*/
+#DIV_LoadingScreen{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    font-size: 50px;
+    position: absolute;
+    
+    height: 100%;
+    width: 100%;
+    transition: opacity 0.5s;
+}
+#Main_logo_image_LoadingScreen{
+    width: 150px;
+}
+#LoadingScreen_text{
+    font: Consolas, 'Courier New', monospace;
+}
+
+/*=========== Main page anoucer =======*/
+.Main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: var(--MainbgColor);
+    border-radius: 50px;
+    width: 100%;
+}
+#Main_logo_button {
+    width: 100px;
+    height: 100px;
+    padding: 3px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+#Main_logo_image {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+}
+#PageTitle{
+    color: white;
+    font-size: var(--Titles);
+}
+
+/*========= Checkbox ===========*/
+
+#DIV_checkboxes{
+    min-width: 370px;
+    max-width: 500px;
+    width: 50vw;
+}
+
+#DIV_checkboxButtons{
+    display: flex;
+    flex-grow: 1 1;
+    width: 100%;
+}
+.checkbox{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.CheckingBox{
+    width: 20px; height: 20px;
+}
+.TaskText{
+    font-size: var(--Titles);
+    padding: 10px;
+}
+.BTN_deleteTask{
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    background-color: rgb(175, 48, 48, 0.7);
+}
+#checkboxTitle{
+    font: bold;
+    font-family: var(--TitleFont);
+    font-size: 30px;
+
+}
+#BTN_addtask{
+    border: solid;
+    border-width: 5px;
+    border-color: rgba(182, 237, 1, 0.771);
+    border-radius: 30px;
+    background-color: transparent;
+
+    padding: 10px;
+    font-size: 30px;
+
+
+    min-width: 80px;
+    width: 30%;
+}
+#BTN_addtask:hover{
+    background-color: rgba(182, 237, 1, 0.1);
+}
+#BTN_loadtask{
+    border: solid;
+    border-width: 5px;
+    border-color: rgba(255, 145, 0, 0.771);
+    border-radius: 30px;
+    background-color: transparent;
+    
+    padding: 10px;
+    font-size: 30px;
+
+    min-width: 130px;
+    width: 60%;
+}
+#BTN_loadtask:hover{
+    background-color: rgba(255, 145, 0, 0.1);
+}
+
+/*==========Progessbar=======*/
+#DIV_progressbar{
+    border-color: lightblue;
+    margin-top: 30px;
+}
+
+#progressbar{
+    background-color: lightgray;
+    height: 20px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+   
+}
+#progress{
+    height: 100%;
+    width: 0%;
+    background-color: green;
+    transition: width 0.3s;
+}
+
+/*=============Submit / Save Progress for Today========*/
+#DIV_SubmitForToday{
+    padding: 20px;
+    min-width: 370px;
+}
+
+#BTN_SaveProgression{
+    border: solid;
+    border-width: 5px;
+    border-color: rgba(0, 132, 255, 0.771);
+    border-radius: 30px;
+    background-color: transparent;
+
+        
+    padding: 10px;
+    font-size: 30px;
+
+    width: 100%;
+    
+}
+#BTN_SaveProgression:hover{
+    background-color: rgba(0, 132, 255, 0.1);
+}
+
+#BTN_SubmitForToday{
+    border: solid;
+    border-width: 5px;
+    border-color: rgba(6, 204, 69, 0.7);
+    border-radius: 30px;
+    background-color: transparent;
+    
+    padding: 10px;
+    font-size: 30px;
+    width: 100%;
+
+    cursor: pointer;
+}
+/* change color when hovering*/
+#BTN_SubmitForToday:hover{
+    background-color: rgba(6, 204, 69, 0.1);
+}

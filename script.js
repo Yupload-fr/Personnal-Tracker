@@ -1,0 +1,240 @@
+// variables:
+let Nb_checkbox = 0;
+let save = {}; // today's tasks and their status (checked / unchecked)
+
+// Elements
+const TaskcheckboxesDiv = document.getElementById("TaskcheckboxesDiv");
+const progress = document.getElementById("progress");
+const progress_text = document.getElementById("progress-text")
+
+const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen")
+const loadingScreen_text = document.getElementById("LoadingScreen_text")
+
+// save Progress info from all days
+let progressHistory = []
+
+//============== Page Loading Function ===================
+
+let dots;
+const Loading = setInterval(() => {
+    // 1, 2, 3, 0, 1, 2, 3, 0...
+    dots = (dots + 1) % 4;
+    loadingScreen_text.textContent = "Loading" + ".".repeat(dots);
+
+    if (document.readyState === "complete") {
+        // stops when the page is loaded
+        clearInterval(Loading);
+        LoadingScreenDIV.style.display = "none";
+        // __________________________________________
+        //    what happends when loading finished
+        //    ---> import progress to progressHistory
+        //progressHistory = JSON.parse()
+
+
+        //____________________________________________
+    }
+}, 400); // changes every 400 ms
+
+// =============Note task names : done, not done, total============
+function TaskNames() {
+    // note task names in list
+    const checkboxes = TaskcheckboxesDiv.querySelectorAll("input[type='checkbox']");
+    const tasks = Array.from(checkboxes).map(checkbox => {
+        return checkbox.nextElementSibling.textContent.trim();
+    });
+
+    return tasks;
+}
+function DoneTaskNames(){
+    // note done task names in list
+    const checkboxes = TaskcheckboxesDiv.querySelectorAll("input[type='checkbox']:checked");
+    const tasks = Array.from(checkboxes).map(checkbox => {
+        return checkbox.nextElementSibling.textContent.trim();
+    });
+    return tasks;
+}   
+function NotDoneTaskNames(){
+    // note done task names in list
+    const checkboxes = TaskcheckboxesDiv.querySelectorAll("input[type='checkbox']:not(:checked)");
+    const tasks = Array.from(checkboxes).map(checkbox => {
+        return checkbox.nextElementSibling.textContent.trim();
+    });
+    return tasks;
+}
+// ====================================================================
+
+
+function addCheckbox(taskName, isChecked = false) { 
+    // Create a new checkbox
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "CheckingBox"
+    checkbox.checked = isChecked;
+
+    // Create a label
+    const label = document.createElement("label");
+    label.textContent = prompt("Enter Task Name: ");
+    taskName = label.textContent;
+    label.className = "TaskText"
+
+    // create deleteLabelbutton
+    const deleteTask = document.createElement("input");
+    deleteTask.type = "button";
+    deleteTask.value = "x";
+    deleteTask.className = "BTN_deleteTask";
+
+    // just to remove later with button
+    const br = document.createElement("br");
+
+    // Add both to the container
+    //container = document.getElementById("Taskcheckboxes");
+    // no need because now the variable is in "Elements"
+
+    TaskcheckboxesDiv.appendChild(checkbox);
+    TaskcheckboxesDiv.appendChild(label);
+    TaskcheckboxesDiv.appendChild(deleteTask);
+    TaskcheckboxesDiv.appendChild(br);
+
+    console.log(TaskNames());
+    
+    // buttons down event
+    
+    checkbox.addEventListener("change", updateProgress);
+    
+    deleteTask.addEventListener("click", () => {
+        checkbox.remove();
+        label.remove();
+        deleteTask.remove();
+        br.remove();
+        updateProgress();
+    });
+    updateProgress();
+}
+
+function updateProgress() {
+    const checkboxes = TaskcheckboxesDiv.querySelectorAll(
+        'input[type="checkbox"]' 
+        // use exemle above, instead of document.querySelectorAll
+        // so if TaskcheckboxesDiv change name no need change all code
+    );
+
+    const total = checkboxes.length;
+
+    const completed = TaskcheckboxesDiv.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    ).length;
+
+    if (total === 0) {
+    percentage = 0; // Évite de diviser par 0 (ce qui donnerait une erreur "NaN")
+    } else {
+    percentage = (completed / total) * 100;
+    }
+
+    progress.style.width = percentage + "%";
+
+    progress_text.textContent =
+        "Task Progress : " + Math.round(percentage) + "% completed";
+}
+function LoadTaskData(){ // loads checked status and task names
+    
+    // check if data was saved
+    if (save == null) {
+        save = localStorage.getItem("savedData");
+        if (save === null) {
+            alert("Nothing to load, you haven't saved anything yet.");
+        }
+        return;
+    }
+    
+    // clears tasks
+    TaskcheckboxesDiv.innerHTML = "";
+    
+    // Create completed tasks first
+    save.TasksDone.forEach(taskName => {
+        addCheckbox(taskName, true);
+    });
+
+    // Then create incomplete tasks
+    save.TasksNotDone.forEach(taskName => {
+        addCheckbox(taskName, false);
+    });
+
+    updateProgress();
+}
+
+function SaveProgression() {
+    // =========== get task percentage =========
+    const total = TaskcheckboxesDiv.querySelectorAll(
+        'input[type="checkbox"]'
+    ).length;
+    const completed = TaskcheckboxesDiv.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    ).length;
+
+    let percentage = 0;
+    if (total > 0) {
+        percentage = Math.round((completed / total) * 100);
+    }
+    // ===========================================
+    // ========= Definition of "save"=========
+    
+    save = {
+        date: new Date().toISOString(),
+        TasksCompletedPercentage: percentage,
+        TasksDone: DoneTaskNames(),
+        TasksNotDone: NotDoneTaskNames()
+    };
+
+    //===============================================
+    //========== Add today to all days data ===========
+
+
+    // Note : progresshistory = dayly info / day + date of ALL days
+    /*
+        progressHistory = [
+            save(day1){date: , progress: },
+            save(day2){date: , progress: },
+            save(day3){date: , progress: },
+            save(day4){date: , progress: },
+        ]
+    */
+    // detail : findIndex returns -1 when doesnt find anything
+    // Get today's date
+    
+    /*
+    let today = new Date().toISOString().split("T")[0];
+
+    // Search for today's existing record
+    let existingIndex = progressHistory.findIndex(task =>
+        task.date.split("T")[0] === today
+    );
+    if (existingIndex !== -1) {
+        // Replace today's record if tere already is a record today
+        progressHistory[existingIndex] = save; // save = date: date + Taskcompleted: %
+    } else {
+        // Add a new record if no already made record today
+        progressHistory.push(save);
+    }
+    */
+    console.log(save);    
+}
+
+function SubmitForToday() {
+    const ProgressHistory = JSON.stringify(progressHistory, null, 2);
+
+    // Create JSON file
+    const blob = new Blob([ProgressHistory], {
+        type: "application/json"
+    });
+
+    // Create download link
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "ProgressHistory.json"; 
+
+    // Trigger download
+    link.click();
+
+    // Clean up
+    URL.revokeObjectURL(link.href);
+}

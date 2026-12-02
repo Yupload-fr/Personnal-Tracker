@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Tasktracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="DIV_LoadingScreen">
+        <img src="icons\MainLogoBlack.jpg" alt="Main_logo_image_LoadingScreen"
+        id="Main_logo_image_LoadingScreen">
+        <p id="LoadingScreen_text">Loading...</p>
+    </div>
+
+    <div class="Main">
+        <button id="Main_logo_button">
+            <img src="icons\MainLogo.jpg" alt="Main_logo_image" 
+            id="Main_logo_image">
+        </button>
+        <h1 id="PageTitle"> Main infos </h1>
+    </div>
+
+    <br>
+
+    <div id="DIV_checkboxes"class="Divcontainer">
+        
+        <p id="checkboxTitle">TASK TRACK TODAY :</p>
+        
+        <!-- Taskcheckboxees => zone pour ajouter Tasks au dessus de boutton -->
+        <div id="TaskcheckboxesDiv">
+            <!-- Task exemple
+            <input type="checkbox" id="checkbox1" class="checkbox">
+            <label for="checkbox" class="checkbox-text" >Devoirs</label>
+            <br>
+            -->
+            
+        </div>
+
+        <p></p>
+        <div id="DIV_checkboxButtons">
+            <button id="BTN_addtask" onclick="addCheckbox()">ADD</button>
+            <button id="BTN_loadtask" onclick="LoadTaskData()">LOAD RECENT</button>
+        </div>        
+        
+        
+        <div class="Divcontainer" id="DIV_progressbar">
+            <p id="progress-text">Task Progress</p>
+            <div id="progressbar">
+                <div id="progress"></div>
+            </div>
+        </div>
+
+    </div>
+    <br>
+    
+    <div id="DIV_SubmitForToday" class="Divcontainer">
+         <button id="BTN_SaveProgression" onclick="SaveProgression()">
+        Save Progression
+        </button>
+        <p></p>
+        <button id="BTN_SubmitForToday" onclick="SubmitForToday()">
+            Sumbit For Today
+        </button>
+    </div>
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
