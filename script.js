@@ -5,10 +5,10 @@ let save = {}; // today's tasks and their status (checked / unchecked)
 // Elements
 const TaskcheckboxesDiv = document.getElementById("TaskcheckboxesDiv");
 const progress = document.getElementById("progress");
-const progress_text = document.getElementById("progress-text")
+const progress_text = document.getElementById("progress-text");
 
-const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen")
-const loadingScreen_text = document.getElementById("LoadingScreen_text")
+const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen");
+const loadingScreen_text = document.getElementById("LoadingScreen_text");
 
 // save Progress info from all days
 let progressHistory = []
