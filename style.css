@@ -15,6 +15,7 @@
     /* Text */
     --white: #f1f4f9;
     --muted: #8b95b0;
+    --light_black: #202020;
 
     /* Vector colours */
     --red: #ef4444;
@@ -90,6 +91,34 @@ input[type="button"] {
     cursor: pointer;
 }
 
+/* ---------- tools ---------- */
+.DIV_bar{
+    width: 100%;
+    height: 5px;
+    background-color: var(--ink-line);
+    border-radius: 9999px;
+}
+.DIV_SameLine{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+.Blur{
+    display: none;
+    inset: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(128, 128, 128, 0.35); /* semi-transparent tint */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Safari support */
+}
+.anyText{
+    font-size: var(--Text);
+}
+.anyTitle{
+    font-size: var(--Titles);
+}
 /* ---------- Cards ---------- */
 .Divcontainer {
     width: var(--column);
@@ -115,12 +144,10 @@ input[type="button"] {
     background-color: var(--ink);
     transition: opacity 0.5s;
 }
-
 #Main_logo_image_LoadingScreen {
     width: 140px;
     border-radius: 32px;
 }
-
 #LoadingScreen_text {
     font-size: 22px;
     color: var(--muted);
@@ -371,12 +398,10 @@ input[type="button"] {
     border-radius: var(--radius-md);
     gap: 12px;
 }
-
 #progress-text {
     font-size: 16px;
     color: var(--muted);
 }
-
 #progressbar {
     width: 100%;
     height: 14px;
@@ -384,7 +409,6 @@ input[type="button"] {
     border-radius: 999px;
     overflow: hidden;
 }
-
 #progress {
     height: 100%;
     width: 0%;
@@ -392,8 +416,8 @@ input[type="button"] {
     border-radius: 999px;
     transition: width 0.4s ease;
 }
-
-/* ---------- Save / Submit ---------- */
+/* =================== Save / Submit ============== */
+/*---------Save in menu---------*/
 #DIV_SubmitForToday {
     min-width: 0;
     padding: 20px 24px;
@@ -423,7 +447,101 @@ input[type="button"] {
     background-color: #ffffff;
     box-shadow: 0 0 0 4px rgba(241, 244, 249, 0.15);
 }
+/*  ----------- Saving Pannel -----------  */
+#DIV_savePannel{
+    display: none;
+    background-color:   var(--white);
+    width: 90%;
+    height: 90%;
+    position: absolute;
+    padding: 20px;
+    max-width: 520px;
+    padding: 40px;
+}
+#DIV_savePannel *{
+    color: var(--light_black);
+}
+#DIV_savePannel_Title_Closebtn{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+.BTN_closeButton{
+    border-radius: 10%;
 
+    width: 30px;
+    height: 30px;
+
+    align-items: center;
+    justify-content: center;
+}
+#INP_ChooseFile{
+    border-radius: 20px;
+    border-color: var(--blue);
+    border-style: solid;
+    padding: 10px;
+    flex: 1;
+    min-width: 0;
+    font-size: var(--Text);
+}
+#BTN_choosefilebtn_Info{
+    background-color: transparent;
+    color: var(--light_black);
+    justify-content: center;
+    text-align: center;
+
+    height: 51px;
+    min-width: 51px ; width: 51px;
+
+    border-radius: 50%;
+    border-width: 5px;
+    border-color: var(--yellow);
+
+    padding: 10px;
+    font-weight: bold;
+    font-size: var(--Text);
+}
+/* the INFO in a div */
+#DIV_ChooseFile_Info{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    display: none;
+    background-color:   var(--white);
+    border-color: var(--yellow);
+    border-width: 10px;
+
+    width: 60%;
+    max-width: 520px;
+    min-width: 280px;
+    height: auto;
+
+    position: absolute;
+    padding: 20px;
+    padding: 40px;
+}
+#DIV_ChooseFile_Info *{
+    color: var(--light_black);
+}
+
+/*-------------------*/
+#BTN_SubmitProgress{
+    border-radius: 20px;
+    border-color: var(--green);
+    border-style: solid;
+    padding: 10px;
+}
+#IMG_ProgressFlow{
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    max-height: 270px;
+    margin: auto;
+}
+
+/* ================================================ */
 /* ---------- Small screens ---------- */
 @media (max-width: 420px) {
     body {
