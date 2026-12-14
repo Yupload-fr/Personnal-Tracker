@@ -5,11 +5,14 @@ let save = {}; // today's tasks and their status (checked / unchecked)
 // Elements
 const TaskcheckboxesDiv = document.getElementById("TaskcheckboxesDiv");
 const progress = document.getElementById("progress");
-const progress_text = document.getElementById("progress-text");
+const progress_text = document.getElementById("progress-text")
 
-const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen");
-const loadingScreen_text = document.getElementById("LoadingScreen_text");
+const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen")
+const loadingScreen_text = document.getElementById("LoadingScreen_text")
 
+const SavePannel = document.getElementById("DIV_savePannel");
+const ChooseFile_Info_Pannel = document.getElementById("DIV_ChooseFile_Info");
+const ChooseFileInput = document.getElementById("INP_ChooseFile");
 // save Progress info from all days
 let progressHistory = []
 
@@ -178,41 +181,44 @@ function SaveProgression() {
         TasksNotDone: NotDoneTaskNames()
     };
 
-    //===============================================
-    //========== Add today to all days data ===========
-
-
-    // Note : progresshistory = dayly info / day + date of ALL days
-    /*
-        progressHistory = [
-            save(day1){date: , progress: },
-            save(day2){date: , progress: },
-            save(day3){date: , progress: },
-            save(day4){date: , progress: },
-        ]
-    */
-    // detail : findIndex returns -1 when doesnt find anything
-    // Get today's date
-    
-    /*
-    let today = new Date().toISOString().split("T")[0];
-
-    // Search for today's existing record
-    let existingIndex = progressHistory.findIndex(task =>
-        task.date.split("T")[0] === today
-    );
-    if (existingIndex !== -1) {
-        // Replace today's record if tere already is a record today
-        progressHistory[existingIndex] = save; // save = date: date + Taskcompleted: %
-    } else {
-        // Add a new record if no already made record today
-        progressHistory.push(save);
-    }
-    */
     console.log(save);    
 }
 
-function SubmitForToday() {
+function OpenSavePannel(){
+    SavePannel.style.display = "flex";
+}
+function CloseSavePannel(){
+    SavePannel.style.display = "none";
+}
+function Open_ChooseFile_Info_Pannel(){
+    ChooseFile_Info_Pannel.style.display = "flex";
+    ChooseFile_Info_Pannel.parentElement.style.display = "flex";
+}
+function Close_ChooseFile_Info_Pannel(){
+    ChooseFile_Info_Pannel.style.display = "none";
+    ChooseFile_Info_Pannel.parentElement.style.display = "none";
+}
+
+/* automatically sets the ProgressHistory.json to the var progressHistory
+async = "this function does some slow work, and it can wait for it."
+just so it doesnt block all the rest of Javascript scripts (page freeze) */
+async function PrepareJson() {
+    const file = ChooseFileInput.files[0];
+    if (!file) return;
+
+    try {
+        const text = await file.text();
+        progressHistory = JSON.parse(text);
+        console.log(progressHistory);
+    } catch (error) {
+        alert("This file is not a valid JSON file.");
+    }
+}
+// runs PrepareJson when the user picks a file
+ChooseFileInput.addEventListener("change", PrepareJson);
+
+// downloads "ProgressHistory.json" from progressHistory
+function downloadJson(){
     const ProgressHistory = JSON.stringify(progressHistory, null, 2);
 
     // Create JSON file
@@ -230,4 +236,37 @@ function SubmitForToday() {
 
     // Clean up
     URL.revokeObjectURL(link.href);
+}
+
+function SubmitForToday() {
+    // ----------- Add save (today) to all days data --------------
+    PrepareJson();
+
+    // Note : progresshistory = dayly info / day + date of ALL days
+    /*
+    progressHistory = [
+        save(day1){date: , progress: };
+        save(day2){date: , progress: };
+        save(day3){date: , progress: };
+        save(day4){date: , progress: };
+    ]
+    */
+    // detail : findIndex returns -1 when doesnt find anything
+    // Get today's date
+
+    let today = new Date().toISOString().split("T")[0];
+
+    // Search for today's existing record
+    let existingIndex = progressHistory.findIndex(task =>
+        task.date.split("T")[0] === today
+    );
+    if (existingIndex !== -1) {
+        // Replace today's record if tere already is a record today
+        progressHistory[existingIndex] = save; // save = date: date + Taskcompleted: %
+    } else {
+        // Add a new record if no already made record today
+        progressHistory.push(save);
+    }
+    //-------------------------------------------------------------
+    downloadJson();
 }
