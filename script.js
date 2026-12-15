@@ -35,6 +35,7 @@ const Loading = setInterval(() => {
 
 
         //____________________________________________
+        LoadTaskData(); // so you dont have to press LoadRecent every time
     }
 }, 400); // changes every 400 ms
 
@@ -130,34 +131,31 @@ function updateProgress() {
 
     progress_text.textContent =
         "Task Progress : " + Math.round(percentage) + "% completed";
+
+
+    // automatically save content
+    SaveProgression();
 }
-function LoadTaskData(){ // loads checked status and task names
-    
-    // check if data was saved
-    if (save == null) {
-        save = localStorage.getItem("savedData");
-        if (save === null) {
-            alert("Nothing to load, you haven't saved anything yet.");
-        }
+function LoadTaskData(){
+    let data = readTasks();   // our own copy, nobody changes it
+
+    if (data === null) {
+        alert("Nothing to load, you haven't saved anything yet.");
         return;
     }
-    
-    // clears tasks
+
     TaskcheckboxesDiv.innerHTML = "";
-    
-    // Create completed tasks first
-    save.TasksDone.forEach(taskName => {
-        addCheckbox(taskName, true);
-    });
 
-    // Then create incomplete tasks
-    save.TasksNotDone.forEach(taskName => {
-        addCheckbox(taskName, false);
-    });
-
-    updateProgress();
+    data.TasksDone.forEach(taskName => addCheckbox(taskName, true));
+    data.TasksNotDone.forEach(taskName => addCheckbox(taskName, false));
 }
 
+function storeTasks(){
+    localStorage.setItem("Tasks" ,JSON.stringify(save));   
+}
+function readTasks(){
+    return JSON.parse(localStorage.getItem("Tasks"));
+}
 function SaveProgression() {
     // =========== get task percentage =========
     const total = TaskcheckboxesDiv.querySelectorAll(
@@ -181,8 +179,11 @@ function SaveProgression() {
         TasksNotDone: NotDoneTaskNames()
     };
 
-    console.log(save);    
+    storeTasks();
+    console.log(save);
 }
+
+//================= Submit For Today Pannel ============
 
 function OpenSavePannel(){
     SavePannel.style.display = "flex";
@@ -198,6 +199,8 @@ function Close_ChooseFile_Info_Pannel(){
     ChooseFile_Info_Pannel.style.display = "none";
     ChooseFile_Info_Pannel.parentElement.style.display = "none";
 }
+
+// ===============================JSON saving ====================
 
 /* automatically sets the ProgressHistory.json to the var progressHistory
 async = "this function does some slow work, and it can wait for it."
@@ -237,6 +240,7 @@ function downloadJson(){
     // Clean up
     URL.revokeObjectURL(link.href);
 }
+//=================================================================
 
 function SubmitForToday() {
     // ----------- Add save (today) to all days data --------------
