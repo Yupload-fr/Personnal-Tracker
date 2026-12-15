@@ -5,11 +5,14 @@ let save = {}; // today's tasks and their status (checked / unchecked)
 // Elements
 const TaskcheckboxesDiv = document.getElementById("TaskcheckboxesDiv");
 const progress = document.getElementById("progress");
-const progress_text = document.getElementById("progress-text");
+const progress_text = document.getElementById("progress-text")
 
-const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen");
-const loadingScreen_text = document.getElementById("LoadingScreen_text");
+const LoadingScreenDIV = document.getElementById("DIV_LoadingScreen")
+const loadingScreen_text = document.getElementById("LoadingScreen_text")
 
+const SavePannel = document.getElementById("DIV_savePannel");
+const ChooseFile_Info_Pannel = document.getElementById("DIV_ChooseFile_Info");
+const ChooseFileInput = document.getElementById("INP_ChooseFile");
 // save Progress info from all days
 let progressHistory = []
 
@@ -32,6 +35,7 @@ const Loading = setInterval(() => {
 
 
         //____________________________________________
+        LoadTaskData(); // so you dont have to press LoadRecent every time
     }
 }, 400); // changes every 400 ms
 
@@ -65,6 +69,10 @@ function NotDoneTaskNames(){
 
 
 function addCheckbox(taskName, isChecked = false) { 
+    // reate div for 1 row
+    const row = document.createElement("div");
+    row.className = "DIV_TaskRow";
+    
     // Create a new checkbox
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -73,8 +81,7 @@ function addCheckbox(taskName, isChecked = false) {
 
     // Create a label
     const label = document.createElement("label");
-    label.textContent = prompt("Enter Task Name: ");
-    taskName = label.textContent;
+    label.textContent = taskName ?? prompt("Enter Task Name: ");
     label.className = "TaskText"
 
     // create deleteLabelbutton
@@ -83,29 +90,19 @@ function addCheckbox(taskName, isChecked = false) {
     deleteTask.value = "x";
     deleteTask.className = "BTN_deleteTask";
 
-    // just to remove later with button
-    const br = document.createElement("br");
+    // Add the 3 elements to the row
+    row.appendChild(checkbox);
+    row.appendChild(label);
+    row.appendChild(deleteTask);
 
-    // Add both to the container
-    //container = document.getElementById("Taskcheckboxes");
-    // no need because now the variable is in "Elements"
-
-    TaskcheckboxesDiv.appendChild(checkbox);
-    TaskcheckboxesDiv.appendChild(label);
-    TaskcheckboxesDiv.appendChild(deleteTask);
-    TaskcheckboxesDiv.appendChild(br);
-
-    console.log(TaskNames());
+    TaskcheckboxesDiv.appendChild(row);
     
     // buttons down event
     
     checkbox.addEventListener("change", updateProgress);
     
     deleteTask.addEventListener("click", () => {
-        checkbox.remove();
-        label.remove();
-        deleteTask.remove();
-        br.remove();
+        row.remove();   
         updateProgress();
     });
     updateProgress();
@@ -134,34 +131,31 @@ function updateProgress() {
 
     progress_text.textContent =
         "Task Progress : " + Math.round(percentage) + "% completed";
+
+
+    // automatically save content
+    SaveProgression();
 }
-function LoadTaskData(){ // loads checked status and task names
-    
-    // check if data was saved
-    if (save == null) {
-        save = localStorage.getItem("savedData");
-        if (save === null) {
-            alert("Nothing to load, you haven't saved anything yet.");
-        }
+function LoadTaskData(){
+    let data = readTasks();   // our own copy, nobody changes it
+
+    if (data === null) {
+        alert("Nothing to load, you haven't saved anything yet.");
         return;
     }
-    
-    // clears tasks
+
     TaskcheckboxesDiv.innerHTML = "";
-    
-    // Create completed tasks first
-    save.TasksDone.forEach(taskName => {
-        addCheckbox(taskName, true);
-    });
 
-    // Then create incomplete tasks
-    save.TasksNotDone.forEach(taskName => {
-        addCheckbox(taskName, false);
-    });
-
-    updateProgress();
+    data.TasksDone.forEach(taskName => addCheckbox(taskName, true));
+    data.TasksNotDone.forEach(taskName => addCheckbox(taskName, false));
 }
 
+function storeTasks(){
+    localStorage.setItem("Tasks" ,JSON.stringify(save));   
+}
+function readTasks(){
+    return JSON.parse(localStorage.getItem("Tasks"));
+}
 function SaveProgression() {
     // =========== get task percentage =========
     const total = TaskcheckboxesDiv.querySelectorAll(
@@ -185,41 +179,49 @@ function SaveProgression() {
         TasksNotDone: NotDoneTaskNames()
     };
 
-    //===============================================
-    //========== Add today to all days data ===========
-
-
-    // Note : progresshistory = dayly info / day + date of ALL days
-    /*
-        progressHistory = [
-            save(day1){date: , progress: },
-            save(day2){date: , progress: },
-            save(day3){date: , progress: },
-            save(day4){date: , progress: },
-        ]
-    */
-    // detail : findIndex returns -1 when doesnt find anything
-    // Get today's date
-    
-    /*
-    let today = new Date().toISOString().split("T")[0];
-
-    // Search for today's existing record
-    let existingIndex = progressHistory.findIndex(task =>
-        task.date.split("T")[0] === today
-    );
-    if (existingIndex !== -1) {
-        // Replace today's record if tere already is a record today
-        progressHistory[existingIndex] = save; // save = date: date + Taskcompleted: %
-    } else {
-        // Add a new record if no already made record today
-        progressHistory.push(save);
-    }
-    */
-    console.log(save);    
+    storeTasks();
+    console.log(save);
 }
 
-function SubmitForToday() {
+//================= Submit For Today Pannel ============
+
+function OpenSavePannel(){
+    SavePannel.style.display = "flex";
+}
+function CloseSavePannel(){
+    SavePannel.style.display = "none";
+}
+function Open_ChooseFile_Info_Pannel(){
+    ChooseFile_Info_Pannel.style.display = "flex";
+    ChooseFile_Info_Pannel.parentElement.style.display = "flex";
+}
+function Close_ChooseFile_Info_Pannel(){
+    ChooseFile_Info_Pannel.style.display = "none";
+    ChooseFile_Info_Pannel.parentElement.style.display = "none";
+}
+
+// ===============================JSON saving ====================
+
+/* automatically sets the ProgressHistory.json to the var progressHistory
+async = "this function does some slow work, and it can wait for it."
+just so it doesnt block all the rest of Javascript scripts (page freeze) */
+async function PrepareJson() {
+    const file = ChooseFileInput.files[0];
+    if (!file) return;
+
+    try {
+        const text = await file.text();
+        progressHistory = JSON.parse(text);
+        console.log(progressHistory);
+    } catch (error) {
+        alert("This file is not a valid JSON file.");
+    }
+}
+// runs PrepareJson when the user picks a file
+ChooseFileInput.addEventListener("change", PrepareJson);
+
+// downloads "ProgressHistory.json" from progressHistory
+function downloadJson(){
     const ProgressHistory = JSON.stringify(progressHistory, null, 2);
 
     // Create JSON file
@@ -237,4 +239,38 @@ function SubmitForToday() {
 
     // Clean up
     URL.revokeObjectURL(link.href);
+}
+//=================================================================
+
+function SubmitForToday() {
+    // ----------- Add save (today) to all days data --------------
+    PrepareJson();
+
+    // Note : progresshistory = dayly info / day + date of ALL days
+    /*
+    progressHistory = [
+        save(day1){date: , progress: };
+        save(day2){date: , progress: };
+        save(day3){date: , progress: };
+        save(day4){date: , progress: };
+    ]
+    */
+    // detail : findIndex returns -1 when doesnt find anything
+    // Get today's date
+
+    let today = new Date().toISOString().split("T")[0];
+
+    // Search for today's existing record
+    let existingIndex = progressHistory.findIndex(task =>
+        task.date.split("T")[0] === today
+    );
+    if (existingIndex !== -1) {
+        // Replace today's record if tere already is a record today
+        progressHistory[existingIndex] = save; // save = date: date + Taskcompleted: %
+    } else {
+        // Add a new record if no already made record today
+        progressHistory.push(save);
+    }
+    //-------------------------------------------------------------
+    downloadJson();
 }
