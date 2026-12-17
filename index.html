@@ -39,7 +39,6 @@
         <p></p>
         <div id="DIV_checkboxButtons">
             <button id="BTN_addtask" onclick="addCheckbox()">ADD</button>
-            <button id="BTN_loadtask" onclick="LoadTaskData()">LOAD RECENT</button>
         </div>        
         <div class="Divcontainer" id="DIV_progressbar">
             <p id="progress-text">Task Progress</p>
@@ -52,10 +51,7 @@
     <br>
     
     <div id="DIV_SubmitForToday" class="Divcontainer">
-         <button id="BTN_SaveProgression" onclick="SaveProgression()">
-        Save Progression
-        </button>
-        <p></p>
+        <p class="anyText">When the day is finised, dont forget to Submit your progress</p>
         <button id="BTN_SubmitForToday" onclick="OpenSavePannel()">
             Sumbit For Today
         </button>
@@ -69,7 +65,7 @@
         </div>
         
         <div class="DIV_bar"></div>
-        <p class="anyText"> choose "ProgressHistory.json" , it has all your day's data</p>
+        <p class="anyText"> choose "ProgressHistory.json" , it has all you  r day's data</p>
         <div class="DIV_SameLine">
             <input type="file" accept=".json" id="INP_ChooseFile">
             <button id="BTN_choosefilebtn_Info"
@@ -78,7 +74,7 @@
         
         
         <p class="anyText">Now just save the file</p>
-        <button id="BTN_SubmitProgress">Submit your progress</button>
+        <button id="BTN_SubmitProgress" onclick="SubmitForToday()">Submit your progress</button>
         <img src="icons/progress-flow.svg" 
             alt="Tasks are added to ProgressHistory, then saved as JSON" 
             id="IMG_ProgressFlow">
